@@ -5,8 +5,8 @@ import { RowComponent, ColComponent, TextColorDirective, CardComponent, CardHead
 
 import { LoggerService } from '../../../services/logger.service';
 import { LoggerResponse, Track} from '../../../models/track.model';
-import { NgFor } from "@angular/common";
-import { NgIf } from "@angular/common";
+
+
 
 import {ChangeDetectionStrategy} from '@angular/core';
 import {DateAdapter, MAT_DATE_LOCALE} from '@angular/material/core';
@@ -22,7 +22,7 @@ import { ChangeDetectorRef } from '@angular/core';
     templateUrl: './log.component.html',
     styleUrls: ['./log.component.scss'],
     providers: [provideNativeDateAdapter(), {provide: MAT_DATE_LOCALE, useValue: 'fr'},],
-    imports: [MatFormFieldModule, MatInputModule, MatDatepickerModule, NgFor, NgIf, RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective],
+    imports: [MatFormFieldModule, MatInputModule, MatDatepickerModule, RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective],
     changeDetection: ChangeDetectionStrategy.OnPush,
   })
 

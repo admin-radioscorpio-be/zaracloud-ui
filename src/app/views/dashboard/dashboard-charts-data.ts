@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ChartData, ChartDataset, ChartOptions, ChartType, PluginOptionsByType, ScaleOptions, TooltipLabelStyle } from 'chart.js';
-import { DeepPartial } from 'chart.js/dist/types/utils';
+import { ChartData, ChartDataset, ChartOptions, ChartType, ScaleOptions, TooltipLabelStyle } from 'chart.js';
 import { getStyle } from '@coreui/utils';
 
 export interface IChartProps {
@@ -120,7 +119,7 @@ export class DashboardChartsData {
       }
     ];
 
-    const plugins: DeepPartial<PluginOptionsByType<any>> = {
+    const plugins: NonNullable<ChartOptions['plugins']> = {
       legend: {
         display: false
       },

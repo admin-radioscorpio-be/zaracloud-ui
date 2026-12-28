@@ -39,9 +39,9 @@ export class ExplorerComponent {
 
 
   filesResource = resource({
-    request: () => ({ path: encodeURIComponent(this.path()) }),
-    loader: async ({ request }) => {
-      const response = await this.fileService.listFiles(request.path).toPromise();
+    params: () => ({ path: encodeURIComponent(this.path()) }),
+    loader: async ({ params }) => {
+      const response = await this.fileService.listFiles(params.path).toPromise();
       
       return (response ?? []).map((file: any) => ({
         ...file,
@@ -54,7 +54,8 @@ export class ExplorerComponent {
   });
 
   path = model('/');
-  files = computed(() => this.filesResource.value() ?? []);
+  // value() throws when loading failed (since Angular 20), hasValue() does not.
+  files = computed(() => (this.filesResource.hasValue() ? this.filesResource.value() : []) as File[]);
 
   preview({ path, cb }: FilePreviewOutput) {
     if (path.endsWith("light.png")) {

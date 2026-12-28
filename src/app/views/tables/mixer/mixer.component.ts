@@ -4,18 +4,18 @@ import { RowComponent, ColComponent, TextColorDirective, CardComponent, CardHead
 
 import { MixerService } from '../../../services/mixer.service';
 import { MixerStatus } from '../../../models/mixer.model';
-import { NgFor } from "@angular/common";
-import { NgIf } from "@angular/common";
+
+
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { ButtonDirective } from '@coreui/angular';
 
 @Component({
     selector: 'mixer-tables',
     templateUrl: './mixer.component.html',
     styleUrls: ['./mixer.component.scss'],
-    imports: [ButtonDirective, CommonModule, FormsModule, NgIf, NgFor, RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective]
+    imports: [ButtonDirective, FormsModule, RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective]
 })
 export class MixerComponent {
   mixerData!: MixerStatus;
