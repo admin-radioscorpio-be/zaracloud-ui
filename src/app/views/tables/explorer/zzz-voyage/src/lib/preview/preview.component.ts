@@ -26,7 +26,7 @@ export class PreviewComponent {
   name = input.required<string>();
   closed = output<void>();
 
-  @HostListener("document:keydown.escape", ["$event"]) onKeydownHandler() {
+  @HostListener("document:keydown.escape") onKeydownHandler() {
     this.closed.emit();
   }
 

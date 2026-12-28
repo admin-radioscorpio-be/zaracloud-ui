@@ -4,8 +4,8 @@ import { RowComponent, ColComponent, TextColorDirective, CardComponent, CardHead
 
 import { SchedulerService } from '../../../services/scheduler.service';
 import { SchedulerResponse, EventWrapper, TaskEvent, ScheduledEvent } from '../../../models/event.model';
-import { NgFor } from "@angular/common";
-import { NgIf } from "@angular/common";
+
+
 
 
 
@@ -14,7 +14,7 @@ import { NgIf } from "@angular/common";
     selector: 'scheduler-tables',
     templateUrl: './scheduler.component.html',
     styleUrls: ['./scheduler.component.scss'],
-    imports: [NgIf, NgFor, RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective]
+    imports: [RowComponent, ColComponent, TextColorDirective, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, TableDirective, TableColorDirective, TableActiveDirective, BorderDirective, AlignDirective]
 })
 export class SchedulerComponent {
   schedulerData!: SchedulerResponse;
